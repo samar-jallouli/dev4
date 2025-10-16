@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { vetement } from '../model/vetement.model';
+import { makeup } from '../model/makeup.model';
 import { Categorie } from '../model/categorie.model';
 
 @Injectable({
   providedIn: 'root',
 })
-export class vetementService {
-  vetements:vetement[]; //un tableau de vetement
-  vetement!:vetement;
+export class makeupService {
+  vetements:makeup[]; //un tableau de makeup
+  makeup!:makeup;
   categories: Categorie[];
 
   constructor() {
@@ -41,16 +41,16 @@ export class vetementService {
     ];
   }
 
-  listevetements(): vetement[] {
+  listevetements(): makeup[] {
     return this.vetements;
   }
 
-  ajoutervetement(vete: vetement) {
+  ajoutervetement(vete: makeup) {
     this.vetements.push(vete);
   }
 
-  supprimervetement(vete: vetement) {
-    //supprimer le vetement vete du tableau vetements
+  supprimervetement(vete: makeup) {
+    //supprimer le makeup vete du tableau vetements
     const index = this.vetements.indexOf(vete, 0);
     if (index > -1) {
       this.vetements.splice(index, 1);
@@ -63,9 +63,9 @@ export class vetementService {
        }); */
   }
 
-  consultervetement(id: number): vetement {
-    this.vetement = this.vetements.find((p) => p.idvetement == id)!;
-    return this.vetement;
+  consultervetement(id: number): makeup {
+    this.makeup = this.vetements.find((p) => p.idvetement == id)!;
+    return this.makeup;
   }
 
   triervetements() {
@@ -80,7 +80,7 @@ export class vetementService {
     });
   }
 
-  updatevetement(v:vetement) {
+  updatevetement(v:makeup) {
     // console.log(p);
     this.supprimervetement(v);
     this.ajoutervetement(v);
